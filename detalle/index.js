@@ -6,14 +6,12 @@ const cargarPokemonDetalle = async () => {
     if (!id) return;
 
     try {
-        // Obtener datos del Pokemon y de la especie
         const pokeResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
         const pokemonData = await pokeResponse.json();
         
         const speciesResponse = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
         const speciesData = await speciesResponse.json();
 
-        // Generar HTML de tipos con borde dinámico según el color de la especie
         let typesHtml = '';
         for (let i = 0; i < pokemonData.types.length; i++) {
             const type = pokemonData.types[i].type;
@@ -24,7 +22,6 @@ const cargarPokemonDetalle = async () => {
             `;
         }
 
-        // Generar HTML de todas las estadísticas
         let statsHtml = '';
         for (let i = 0; i < pokemonData.stats.length; i++) {
             const stat = pokemonData.stats[i];
@@ -36,7 +33,6 @@ const cargarPokemonDetalle = async () => {
             `;
         }
 
-        // Inyectar el diseño completo
         pokemonDetailDiv.innerHTML = `
             <div class="bg-white rounded-2xl p-6 shadow-xl flex items-center justify-center">
                 <img class="w-80 h-80 mx-auto object-contain" src="${pokemonData.sprites.other.home.front_default}">
